@@ -17,7 +17,7 @@ class MountainSeeder extends Seeder
     {
         $faker = Faker::create();
 
-        foreach (range(1, 20) as $index) {
+        foreach (range(1, 15) as $index) {
             Mountain::query()
                 ->create([
                     'name' => $faker->unique()->city . ' Mountain',

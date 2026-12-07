@@ -1,58 +1,53 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Систем за евиденција на миленици во ветеринарна клиника
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Опис на проектот
 
-## About Laravel
+Да се развие систем за евиденција на миленици во ветеринарна клиника, кој ќе овозможи внесување, прегледување, ажурирање и бришење на податоците за милениците.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Функционални барања
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Чување на миленици
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Системот треба да овозможи зачувување на следниве информации за секој миленик:
 
-## Learning Laravel
+- **Име на миленикот**
+- **Вид на миленикот** (Dog, Cat, Bird или Other)
+- **Раса** (опционално)
+- **Датум на раѓање**
+- **Име и презиме на сопственикот**
+- **Телефонски број на сопственикот**
+- **Датум на следна вакцинација** (опционално)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 2. Приказ на миленици
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Сите внесени миленици треба да бидат прикажани во табела со нивните информации.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+За полињата што не се задолжителни, треба да се прикажат соодветни вредности доколку не се внесени:
+- Ако расата не е внесена, да се прикаже `-`.
+- Ако датумот на следна вакцинација не е внесен, да се прикаже `Не е закажана`.
 
-## Agentic Development
+За секој миленик треба да бидат достапни следниве акции:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Ажурирање** – овозможува промена на податоците за миленикот.
+- **Бришење** – овозможува бришење на записот за миленикот.
 
-```bash
-composer require laravel/boost --dev
+### 3. Додавање нов миленик
 
-php artisan boost:install
-```
+Над табелата треба да има копче **„Додади миленик“**, кое води до форма за внесување на податоците за нов миленик.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Видот на миленикот се избира преку `select` поле.
+- Сите полиња се задолжителни, освен расата и датумот на следна вакцинација.
+- Доколку задолжително поле не е пополнето, под соодветното поле треба да се прикаже порака за грешка.
 
-## Contributing
+### 4. Ажурирање на миленик
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+При клик на копчето **„Ажурирај“**, треба да се отвори форма во која полињата се однапред пополнети со постојните податоци за избраниот миленик.
 
-## Code of Conduct
+По зачувувањето на измените, корисникот треба да биде пренасочен назад кон табелата со миленици.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. Дополнителни функционалности (Бонус)
 
-## Security Vulnerabilities
+На крајот од табелата треба да се прикажат следниве статистички податоци:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Вкупен број на миленици** – бројот на сите евидентирани миленици.
+- **Број на миленици без закажана вакцинација** – бројот на миленици за кои не е внесен датум за следна вакцинација.

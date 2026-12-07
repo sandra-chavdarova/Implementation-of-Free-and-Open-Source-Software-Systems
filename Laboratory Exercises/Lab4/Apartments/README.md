@@ -1,58 +1,58 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Систем за управување со станови за изнајмување
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Опис на проектот
 
-## About Laravel
+Да се развие систем за управување со станови за изнајмување, кој ќе овозможи внесување, прегледување, ажурирање и бришење на податоците за становите.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Функционални барања
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Чување на станови
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Системот треба да овозможи зачувување на следниве информации за секој стан:
 
-## Learning Laravel
+- **Адреса**
+- **Град**
+- **Површина (во m²)**
+- **Број на соби**
+- **Месечна кирија**
+- **Име и презиме на закупецот** (опционално)
+- **Датум на почеток на закупот** (опционално)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 2. Приказ на станови
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Сите внесени станови треба да бидат прикажани во табела со сите нивни информации.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+За полињата што не се задолжителни, треба да се прикажат соодветни вредности доколку не се внесени:
 
-## Agentic Development
+- Ако закупецот не е внесен, да се прикаже `-`.
+- Ако датумот на почеток на закупот не е внесен, да се прикаже `-`.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Во дополнителна колона **„Статус“** треба да се прикаже статусот на станот:
+- **Изнајмен** – ако е внесено име и презиме на закупецот.
+- **Слободен** – ако не е внесен закупец.
 
-```bash
-composer require laravel/boost --dev
+За секој стан треба да бидат достапни следниве акции:
 
-php artisan boost:install
-```
+- **Ажурирање** – овозможува промена на податоците за станот.
+- **Бришење** – овозможува бришење на записот за станот.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 3. Додавање нов стан
 
-## Contributing
+Над табелата треба да има копче **„Додади стан“**, кое води до форма за внесување на податоците за нов стан.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Сите полиња се задолжителни, освен името и презимето на закупецот и датумот на почеток на закупот.
+- Површината, бројот на соби и месечната кирија мора да бидат цели броеви поголеми од 0.
+- Доколку некое поле не е пополнето или не ја исполнува соодветната валидација, под него треба да се прикаже порака за грешка.
 
-## Code of Conduct
+### 4. Ажурирање на стан
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+При клик на копчето **„Ажурирај“**, треба да се отвори форма во која полињата се однапред пополнети со постојните податоци за избраниот стан.
 
-## Security Vulnerabilities
+По зачувувањето на измените, корисникот треба да биде пренасочен назад кон табелата со станови.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Дополнителни функционалности (Бонус)
 
-## License
+На крајот од табелата треба да се прикажат следниве статистички податоци:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Вкупен број на станови** – бројот на сите евидентирани станови.
+- **Вкупна месечна заработка од изнајмените станови** – збирот на месечните кирии на сите станови чиј статус е „Изнајмен“.

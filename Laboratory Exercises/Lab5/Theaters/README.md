@@ -1,58 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel апликација за менаџирање со театарски претстави
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Опис на проектот
 
-## About Laravel
+Да се развие Laravel апликација за менаџирање со театарски претстави. Апликацијата работи со два модели: **театри** и **претстави**, при што секоја претстава се изведува во еден театар.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Функционални барања
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Театри (Theaters)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+За секој театар треба да се чуваат следниве податоци:
 
-## Learning Laravel
+- **ID** – автоматски генериран идентификатор.
+- **Име на театарот**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 2. Претстави (Plays)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+За секоја претстава треба да се чуваат следниве податоци:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **ID** – автоматски генериран идентификатор.
+- **Наслов на претставата**.
+- **Опис** – содржина на претставата.
+- **Жанр** – може да има една од следниве вредности: `drama`, `comedy`, `tragedy` или `musical`.
+- **Театар** – театарот во кој се изведува претставата (поврзан театар).
+- **Времетраење** – времетраење на претставата во минути.
 
-## Agentic Development
+Можните вредности за жанр треба да се дефинираат како PHP енумерација (`PlayGenreEnum`).
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Опциите во селект полето за избор на жанр треба динамички да се генерираат од вредностите на енумерацијата, наместо да се дефинираат рачно во формата.
 
-```bash
-composer require laravel/boost --dev
+### 3. Валидација
 
-php artisan boost:install
-```
+Валидацијата треба да биде имплементирана во посебни **Form Request** класи, одделно за креирање и за ажурирање на записи.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Потребни се следниве правила:
 
-## Contributing
+**За театри:**
+- Името на театарот е задолжително и мора да биде уникатно.
+- При ажурирање на театар, доколку името не е променето, валидацијата треба успешно да помине. Потребно е да се исклучи тековниот театар од проверката за уникатност.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**За претстави:**
+- Насловот на претставата е задолжителен.
+- Описот на претставата мора да содржи најмалку 50 карактери.
+- Жанрот е задолжителен и мора да биде една од вредностите дефинирани во `PlayGenreEnum`.
+- Времетраењето е задолжително и мора да биде цел број поголем од 0.
+- Театарот е задолжителен и мора да постои во базата на податоци.
 
-## Code of Conduct
+Доколку валидацијата не успее:
+- Под соодветното поле треба да се прикаже порака за грешка.
+- Претходно внесените вредности треба да останат во формата.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. CRUD операции
 
-## Security Vulnerabilities
+За двата модели (**Theaters** и **Plays**) треба да се имплементираат основните CRUD операции:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Index** – приказ на сите записи во табела.
+    - На страницата за претстави треба да се прикажат насловот, жанрот, времетраењето и името на театарот.
+    - Претставите треба да бидат подредени по наслов, азбучно.
+- **Show** – приказ на деталите за еден запис.
+    - При преглед на еден театар треба да се прикаже вкупниот број на претстави што се изведуваат во него.
+    - Податоците за сите претстави треба да бидат прикажани во табела, заедно со нивниот жанр и времетраење.
+- **Create** – приказ на форма за креирање нов запис.
+- **Store** – зачувување на нов запис во базата на податоци.
+- **Edit** – приказ на форма за ажурирање на постоечки запис, пополнета со неговите тековни податоци.
+- **Update** – зачувување на измените на постоечки запис.
+- **Destroy** – бришење на запис од базата на податоци.
+    - Театар во кој се изведува барем една претстава не смее да биде избришан.
+    - При обид за бришење на таков театар, записот треба да остане во базата, а на корисникот да му се прикаже порака за грешка.
 
-## License
+По секоја успешно извршена операција за креирање, ажурирање или бришење треба да се прикаже соодветна порака за успех.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Пагинација и пребарување
+
+На двете `index` страници треба да се имплементира пагинација со **10 записи по страница**.
+
+На `index` страницата за претстави треба дополнително да се имплементира пребарување според насловот:
+
+- Пребарувањето треба да биде реализирано преку текстуално поле.
+- Треба да се прикажуваат само претставите чиј наслов го содржи внесениот текст.
+- Пребарувањето треба да биде независно од големината на буквите (case-insensitive).
+- Внесениот текст за пребарување треба да остане зачуван при преминување на следната страница, односно при користење на пагинацијата.
+
+### 6. Почетни податоци (Seeders)
+
+Креирајте **Seeders** со користење на Faker за генерирање почетни податоци.
+
+Потребно е да се внесат најмалку:
+
+- **12 театри**.
+- **40 претстави**.
+
+Секоја претстава треба да биде поврзана со постоечки театар во базата на податоци.

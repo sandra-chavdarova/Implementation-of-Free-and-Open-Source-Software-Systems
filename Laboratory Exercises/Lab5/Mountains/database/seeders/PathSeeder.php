@@ -21,7 +21,7 @@ class PathSeeder extends Seeder
 
         $mountains = Mountain::all();
 
-        foreach (range(1, 20) as $index) {
+        foreach (range(1, 30) as $index) {
             Path::query()
                 ->create([
                     'name' => fake()->words(2, true),
